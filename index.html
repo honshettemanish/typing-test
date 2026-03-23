@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Speed Test</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+        }
+        #sentence {
+            color: yellow;
+            font-size: 20px;
+            margin: 20px;
+        }
+        textarea {
+            width: 60%;
+            height: 80px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Typing Speed Test</h1>
+
+<p id="sentence"></p>
+
+<textarea id="input"></textarea><br>
+
+<button onclick="startTest()">Start</button>
+<button onclick="endTest()">End</button>
+
+<p id="result"></p>
+
+<script>
+let sentences = [
+    "Python programming is easy to learn",
+    "Practice makes a man perfect",
+    "Typing fast requires accuracy"
+];
+
+let startTime, currentSentence, timer;
+
+function startTest() {
+    currentSentence = sentences[Math.floor(Math.random()*sentences.length)];
+    document.getElementById("sentence").innerText = currentSentence;
+    
+    document.getElementById("input").value = "";
+    document.getElementById("result").innerText = "";
+    
+    startTime = new Date().getTime();
+    
+    timer = setTimeout(endTest, 30000); // 30 sec
+}
+
+function endTest() {
+    clearTimeout(timer);
+    
+    let typed = document.getElementById("input").value;
+    let endTime = new Date().getTime();
+    
+    let timeTaken = (endTime - startTime) / 1000;
+    
+    let words = currentSentence.split(" ").length;
+    let wpm = (words / timeTaken) * 60;
+    
+    document.getElementById("result").innerText =
+        "Speed: " + wpm.toFixed(2) + " WPM";
+}
+</script>
+
+</body>
+</html>
